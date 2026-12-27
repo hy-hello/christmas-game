@@ -18,11 +18,11 @@
 | 2 | [specs/02-gameplay.md](specs/02-gameplay.md) | 조작법 · 아이템/장애물 표 · 점수·콤보·등급 · 난이도 3구간 · 종료 조건 · 닉네임 | **승인 완료** (2026-12-28) |
 | 3 | [specs/03-ui-audio.md](specs/03-ui-audio.md) | 4화면 흐름(타이틀 → 플레이 HUD → 일시정지 → 결과 카드) · 오르골 BGM·효과음 · 접근성 | **승인 완료** (2026-12-28) |
 | 4 | [specs/04-share-save.md](specs/04-share-save.md) | `localStorage` 4키(`cg:`) · 도전장 링크(`?n=&s=&g=&c=`) · 1080×1080 PNG 결과 카드 | **승인 완료** (2026-12-28) |
-| 5 | [specs/05-checklist.md](specs/05-checklist.md) | 0~6단계 완료 기준 (스펙 → 프로토타입 → 그래픽·사운드 → 공유·저장 → QA → 배포) | QA·배포 반영 중 |
+| 5 | [specs/05-checklist.md](specs/05-checklist.md) | 0~6단계 완료 기준 (스펙 → 프로토타입 → 그래픽·사운드 → 공유·저장 → QA → 배포) | QA 완료 · 배포됨 |
 
 ## ✅ 현재 진행 단계
 
-- **현재 단계: 5단계 QA · 배포 (게임 구현 완료 · GitHub Pages 배포)**
+- **현재 단계: 완료 — 게임 구현 · QA · GitHub Pages 배포 (2026-12-28)**
 - [x] 0단계 · 레포 구조 재정리 (`reference/` · `specs/` · `game/` · 루트 문서 · 랜딩 페이지)
 - [x] 1단계 · 콘셉트 확정 — [specs/01-concept.md](specs/01-concept.md) (`하늘섬 선물 받기 아케이드`)
 - [x] 2단계 · 게임플레이 스펙 — [specs/02-gameplay.md](specs/02-gameplay.md)
@@ -32,7 +32,7 @@
 - [x] 2단계 · `game/` 코어 루프 구현 — `game/src/game.js` · `renderer.js` · `main.js`
 - [x] 3단계 · 그래픽·오르골 사운드 — `game/src/audio.js` · `particles.js` · `game/assets/winter-island-blend.png`
 - [x] 4단계 · 저장·도전장·PNG 결과 카드 — `game/src/storage.js` · `share.js` · `share-card.js`
-- [x] 5단계 · QA 체크리스트 통과 — [specs/05-checklist.md](specs/05-checklist.md)
+- [x] 5단계 · QA 체크리스트 검증 완료 — [specs/05-checklist.md](specs/05-checklist.md) (모바일 실기기·카톡 인앱 등 6항목은 미확인으로 문서에 명시)
 - [x] 6단계 · `main` 푸시 및 GitHub Pages 배포 — `https://hy-hello.github.io/christmas-game/game/`
 
 ## 🗂 저장소 구조 원칙

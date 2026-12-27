@@ -104,10 +104,10 @@
 
 ### 3-3. 구현 체크
 
-- [ ] 캔버스 렌더 함수 분리 (`game/src/share-card.js`)
-- [ ] 폰트 로드 실패·`toBlob` 미지원 환경 대체 동작
-- [ ] 저장 파일명 규칙 `christmas-game-{score}.png`
-- [ ] 데스크톱 Chrome / iOS Safari / Android Chrome / 카톡 인앱 브라우저에서 저장·공유 확인
+- [x] 캔버스 렌더 함수 분리 (`game/src/share-card.js`)
+- [ ] 폰트 로드 실패·`toBlob` 미지원 환경 대체 동작 — 코드 구현 완료(`fitFont`·`try/catch`·`toDataURL` 대체), 실패 상황 런타임 검증 미실시
+- [x] 저장 파일명 규칙 `christmas-game-{score}.png` (실측 `christmas-game-70.png` · 1080×1080 PNG)
+- [ ] 데스크톱 Chrome / iOS Safari / Android Chrome / 카톡 인앱 브라우저에서 저장·공유 확인 — 데스크톱 Chrome 완료(Web Share 파일 호출·다운로드 대체 실측), iOS Safari·Android Chrome·카톡 인앱 미확인
 
 ## 4. 프라이버시 · 제한
 
@@ -118,8 +118,8 @@
 
 ## 5. 구현 체크
 
-- [ ] `cg:bestScore` · `cg:nickname` · `cg:muted` · `cg:plays` 4개 키만 사용
-- [ ] URL 파라미터 `n`/`s`/`g`/`c` 생성·검증·무시 규칙 구현, 모든 렌더는 `textContent`
-- [ ] 도전장 모드 배너·목표선·승/패 메시지 동작
-- [ ] 1080×1080 PNG 생성·저장·Web Share 대체 동작
-- [ ] 잘못된 파라미터(`?s=abc`, `?s=-5`, `?n=<script>...`)에서도 오류·스크립트 실행 없음
+- [x] `cg:bestScore` · `cg:nickname` · `cg:muted` · `cg:plays` 4개 키만 사용
+- [x] URL 파라미터 `n`/`s`/`g`/`c` 생성·검증·무시 규칙 구현, 모든 렌더는 `textContent`
+- [x] 도전장 모드 배너·목표선·승/패 메시지 동작
+- [x] 1080×1080 PNG 생성·저장·Web Share 대체 동작
+- [x] 잘못된 파라미터(`?s=abc`, `?s=-5`, `?n=<script>...`)에서도 오류·스크립트 실행 없음
