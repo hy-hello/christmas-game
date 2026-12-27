@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0e2b" />
-  <meta name="description" content="christmas-game — 픽셀 아트 크리스마스 미니 게임 제작 중. 스펙 드리븐 설계 단계와 참고용 크리스마스 카드 링크." />
-  <title>christmas-game (제작 중)</title>
+  <meta name="description" content="christmas-game — 하늘섬 선물 받기 아케이드. 30초 동안 쏟아지는 선물과 별을 받아 점수를 쌓는 픽셀 아트 캐주얼 아케이드 게임. 지금 바로 플레이하세요!" />
+  <title>🎮 christmas-game — 하늘섬 선물 받기 아케이드</title>
   <style>
     :root {
       --font-pixel: 'Galmuri11', 'Galmuri9', 'DungGeunMo', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -97,7 +97,7 @@
         0 0 0 6px var(--red-deep),
         0 18px 50px rgba(0, 0, 0, .55);
       border-radius: 4px;
-      padding: 30px 24px 24px;
+      padding: 28px 24px 22px;
       text-align: center;
       backdrop-filter: blur(2px);
     }
@@ -106,7 +106,7 @@
       display: block;
       width: 92px;
       height: 92px;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       image-rendering: pixelated;
       filter: drop-shadow(0 0 10px rgba(255, 215, 106, .35));
       animation: bob 3.2s ease-in-out infinite;
@@ -138,8 +138,8 @@
       padding: 3px 8px;
       font-size: 12px;
       font-weight: 700;
-      color: #fff;
-      background: var(--red);
+      color: #0d2a14;
+      background: #9ce6a8;
       border: 2px solid var(--ink);
       border-radius: 3px;
       text-shadow: none;
@@ -147,7 +147,7 @@
     }
 
     .lead {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 14px;
       line-height: 1.7;
       color: var(--gold-soft);
@@ -158,7 +158,7 @@
     /* 진행 단계 */
     .steps {
       list-style: none;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       padding: 12px 12px;
       display: grid;
       gap: 6px;
@@ -193,6 +193,7 @@
       color: rgba(255, 247, 230, .5);
     }
     .steps li.done { color: #9ce6a8; }
+    .steps li.done .state { color: #9ce6a8; }
     .steps li.current { color: var(--gold); font-weight: 700; }
     .steps li.current .state { color: var(--gold); }
 
@@ -200,7 +201,7 @@
     .actions {
       display: grid;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .btn {
       display: inline-flex;
@@ -223,6 +224,20 @@
     .btn:active { transform: translateY(1px); }
     .btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 
+    .btn--play {
+      min-height: 64px;
+      font-size: clamp(17px, 4.8vw, 20px);
+      letter-spacing: .03em;
+      color: #3a0a14;
+      background: linear-gradient(180deg, #fff3c4 0%, var(--gold) 52%, #e6a93c 100%);
+      border-color: var(--ink);
+      box-shadow: 0 5px 0 var(--red-deep), 0 0 26px rgba(255, 215, 106, .35);
+      animation: play-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes play-pulse {
+      0%, 100% { box-shadow: 0 5px 0 var(--red-deep), 0 0 0 0 rgba(255, 215, 106, 0); }
+      50%      { box-shadow: 0 5px 0 var(--red-deep), 0 0 26px 4px rgba(255, 215, 106, .45); }
+    }
     .btn--primary {
       color: #fff;
       background: linear-gradient(180deg, #e04a5c 0%, var(--red) 55%, #9a1f33 100%);
@@ -233,6 +248,13 @@
       background: rgba(23, 18, 66, .9);
       border-color: var(--line);
       box-shadow: 0 4px 0 rgba(6, 8, 24, .8);
+    }
+
+    .play-note {
+      margin: -4px 0 2px;
+      font-size: 12px;
+      color: rgba(255, 247, 230, .6);
+      word-break: keep-all;
     }
 
     .repo-link {
@@ -254,12 +276,13 @@
     }
 
     @media (max-width: 380px) {
-      .card { padding: 24px 16px 20px; }
+      .card { padding: 22px 14px 18px; }
       .steps li { font-size: 12px; }
+      .tree { width: 76px; height: 76px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .star, .flake, .tree { animation: none; }
+      .star, .flake, .tree, .btn--play { animation: none; }
       .btn { transition: none; }
     }
   </style>
@@ -292,27 +315,29 @@
     </svg>
 
     <p class="eyebrow">🎄 Spec-Driven Christmas Game</p>
-    <h1>christmas-game<span class="badge">제작 중</span></h1>
+    <h1>christmas-game<span class="badge">플레이 가능</span></h1>
     <p class="lead">
-      지금은 <strong>스펙 드리븐 설계 중</strong>이에요.<br />
-      설계도(<code>specs/</code>)를 확정한 뒤 <code>game/</code>에 새 게임을 만들기 시작합니다.
+      겨울 하늘섬 위 밤하늘에서 <strong>30초 동안</strong> 쏟아지는 선물과 별을 받고,<br />
+      고드름과 석탄을 피하는 픽셀 아트 아케이드!
     </p>
 
     <ol class="steps" aria-label="스펙 드리븐 진행 단계">
       <li class="done"><span class="num">0</span>레포 구조 정리<span class="state">완료</span></li>
-      <li class="current"><span class="num">1</span>콘셉트 · 타깃 · 분위기<span class="state">작성 중</span></li>
-      <li><span class="num">2</span>조작 · 규칙 · 점수<span class="state">대기</span></li>
-      <li><span class="num">3</span>화면 흐름 · 오르골 사운드<span class="state">대기</span></li>
-      <li><span class="num">4</span>저장 · 공유 · PNG 결과 카드<span class="state">대기</span></li>
-      <li><span class="num">5</span>게임 구현 · QA 체크<span class="state">대기</span></li>
+      <li class="done"><span class="num">1</span>콘셉트 · 스펙 확정 (01~04)<span class="state">완료</span></li>
+      <li class="done"><span class="num">2</span>프로토타입 코어 루프<span class="state">완료</span></li>
+      <li class="done"><span class="num">3</span>화면 · 그래픽 · 오르골 사운드<span class="state">완료</span></li>
+      <li class="done"><span class="num">4</span>저장 · 도전장 공유 · PNG 결과 카드<span class="state">완료</span></li>
+      <li class="current"><span class="num">5</span>QA 체크 · GitHub Pages 배포<span class="state">배포됨</span></li>
     </ol>
 
     <div class="actions">
-      <a class="btn btn--primary" href="./reference/christmas-card-2026/">🎁 참고용 크리스마스 카드 보기</a>
-      <a class="btn btn--secondary" href="https://github.com/hy-hello/christmas-card-2026/tree/main/specs" rel="noopener">📐 specs/ 스펙 문서 보기</a>
+      <a class="btn btn--play" href="./game/">🎮 게임 바로 플레이하기</a>
+      <p class="play-note">한 판 30초 · 좌우 터치/드래그로 선물을 받아 보세요!</p>
+      <a class="btn btn--secondary" href="./reference/christmas-card-2026/">🎁 참고용 크리스마스 카드 보기</a>
+      <a class="btn btn--secondary" href="https://github.com/hy-hello/christmas-game/tree/main/specs" rel="noopener">📐 specs/ 스펙 문서 보기</a>
     </div>
 
-    <a class="repo-link" href="https://github.com/hy-hello/christmas-card-2026" rel="noopener">GitHub 저장소 · hy-hello/christmas-card-2026</a>
+    <a class="repo-link" href="https://github.com/hy-hello/christmas-game" rel="noopener">GitHub 저장소 · hy-hello/christmas-game</a>
     <p class="footnote">기존 크리스마스 카드는 <code>reference/christmas-card-2026/</code>에 그대로 보존되어 있어요.</p>
   </main>
 

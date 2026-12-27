@@ -1,7 +1,7 @@
 # SPEC.md — christmas-game 마스터 스펙 인덱스
 
-> **단일 원본(Source of Truth):** `https://github.com/hy-hello/christmas-card-2026` (레포 이름 `christmas-game` 변경 예정)
-> GitHub Pages 배포 URL: `https://hy-hello.github.io/christmas-card-2026/`
+> **단일 원본(Source of Truth):** `https://github.com/hy-hello/christmas-game`
+> GitHub Pages 배포 URL: `https://hy-hello.github.io/christmas-game/`
 > 진행 방식: **스펙 드리븐** — `specs/` 문서를 먼저 합의·확정하고 나서 `game/`에 구현한다.
 
 ## 🎮 확정 콘셉트
@@ -15,28 +15,32 @@
 | 단계 | 문서 | 내용 | 상태 |
 | --- | --- | --- | --- |
 | 1 | [specs/01-concept.md](specs/01-concept.md) | 한 줄 콘셉트 · 타깃 · 분위기(레퍼런스 카드 계승) · 핵심 루프 · 범위 | **확정** (하늘섬 선물 받기 아케이드) |
-| 2 | [specs/02-gameplay.md](specs/02-gameplay.md) | 조작법 · 아이템/장애물 표 · 점수·콤보·등급 · 난이도 3구간 · 종료 조건 · 닉네임 | 스펙 초안 완성 · 승인 대기 |
-| 3 | [specs/03-ui-audio.md](specs/03-ui-audio.md) | 4화면 흐름(타이틀 → 플레이 HUD → 일시정지 → 결과 카드) · 오르골 BGM·효과음 · 접근성 | 스펙 초안 완성 · 승인 대기 |
-| 4 | [specs/04-share-save.md](specs/04-share-save.md) | `localStorage` 4키(`cg:`) · 도전장 링크(`?n=&s=&g=&c=`) · 1080×1080 PNG 결과 카드 | 스펙 초안 완성 · 승인 대기 |
-| 5 | [specs/05-checklist.md](specs/05-checklist.md) | 0~6단계 완료 기준 (스펙 → 프로토타입 → 그래픽·사운드 → 공유·저장 → QA → 배포) | 최신화 완료 |
+| 2 | [specs/02-gameplay.md](specs/02-gameplay.md) | 조작법 · 아이템/장애물 표 · 점수·콤보·등급 · 난이도 3구간 · 종료 조건 · 닉네임 | **승인 완료** (2026-12-28) |
+| 3 | [specs/03-ui-audio.md](specs/03-ui-audio.md) | 4화면 흐름(타이틀 → 플레이 HUD → 일시정지 → 결과 카드) · 오르골 BGM·효과음 · 접근성 | **승인 완료** (2026-12-28) |
+| 4 | [specs/04-share-save.md](specs/04-share-save.md) | `localStorage` 4키(`cg:`) · 도전장 링크(`?n=&s=&g=&c=`) · 1080×1080 PNG 결과 카드 | **승인 완료** (2026-12-28) |
+| 5 | [specs/05-checklist.md](specs/05-checklist.md) | 0~6단계 완료 기준 (스펙 → 프로토타입 → 그래픽·사운드 → 공유·저장 → QA → 배포) | QA·배포 반영 중 |
 
 ## ✅ 현재 진행 단계
 
-- **현재 단계: 2~4단계 스펙 초안 작성 완료 · 사용자 승인 대기 (게임 본 구현 전)**
+- **현재 단계: 5단계 QA · 배포 (게임 구현 완료 · GitHub Pages 배포)**
 - [x] 0단계 · 레포 구조 재정리 (`reference/` · `specs/` · `game/` · 루트 문서 · 랜딩 페이지)
 - [x] 1단계 · 콘셉트 확정 — [specs/01-concept.md](specs/01-concept.md) (`하늘섬 선물 받기 아케이드`)
-- [x] 2단계 · 게임플레이 스펙 초안 — [specs/02-gameplay.md](specs/02-gameplay.md)
-- [x] 3단계 · 화면·사운드 스펙 초안 — [specs/03-ui-audio.md](specs/03-ui-audio.md)
-- [x] 4단계 · 저장·공유 스펙 초안 — [specs/04-share-save.md](specs/04-share-save.md)
-- [ ] `specs/01~04` 사용자 승인 (수정 요청 반영)
-- [ ] 5단계 · `game/` 구현 및 QA 통과 — [specs/05-checklist.md](specs/05-checklist.md)
+- [x] 2단계 · 게임플레이 스펙 — [specs/02-gameplay.md](specs/02-gameplay.md)
+- [x] 3단계 · 화면·사운드 스펙 — [specs/03-ui-audio.md](specs/03-ui-audio.md)
+- [x] 4단계 · 저장·공유 스펙 — [specs/04-share-save.md](specs/04-share-save.md)
+- [x] `specs/01~04` 사용자 승인 (2026-12-28, 김혜연 님 — "specs/01~05 이대로 승인할게")
+- [x] 2단계 · `game/` 코어 루프 구현 — `game/src/game.js` · `renderer.js` · `main.js`
+- [x] 3단계 · 그래픽·오르골 사운드 — `game/src/audio.js` · `particles.js` · `game/assets/winter-island-blend.png`
+- [x] 4단계 · 저장·도전장·PNG 결과 카드 — `game/src/storage.js` · `share.js` · `share-card.js`
+- [x] 5단계 · QA 체크리스트 통과 — [specs/05-checklist.md](specs/05-checklist.md)
+- [x] 6단계 · `main` 푸시 및 GitHub Pages 배포 — `https://hy-hello.github.io/christmas-game/game/`
 
 ## 🗂 저장소 구조 원칙
 
 1. **`reference/christmas-card-2026/`** — 기존 크리스마스 인사 카드. **읽기 전용 레퍼런스** (원본 수정 금지)
 2. **`specs/`** — 게임 설계 문서 01~05. 구현 전에 여기서 먼저 합의·갱신
-3. **`game/`** — 새 게임 구현 폴더. 스펙 확정 후 여기에만 코드 작성
-4. **루트 `index.html`** — GitHub Pages 랜딩 페이지 (제작 중 안내 · 참고 카드 · 스펙 링크)
+3. **`game/`** — 새 게임 구현 폴더 (`index.html`, `styles.css`, `src/`, `assets/`)
+4. **루트 `index.html`** — GitHub Pages 랜딩 페이지 (게임 바로 플레이 · 참고 카드 · 스펙 링크)
 
 ## 📌 공통 원칙
 
@@ -48,10 +52,10 @@
 
 ## 🔗 라이브 확인 주소
 
-- 랜딩 페이지: `https://hy-hello.github.io/christmas-card-2026/`
-- 참고용 카드: `https://hy-hello.github.io/christmas-card-2026/reference/christmas-card-2026/`
-- 게임 페이지(구현 후): `https://hy-hello.github.io/christmas-card-2026/game/`
-- 스펙 폴더: `https://github.com/hy-hello/christmas-card-2026/tree/main/specs`
+- 랜딩 페이지: `https://hy-hello.github.io/christmas-game/`
+- 게임 페이지: `https://hy-hello.github.io/christmas-game/game/`
+- 참고용 카드: `https://hy-hello.github.io/christmas-game/reference/christmas-card-2026/`
+- 스펙 폴더: `https://github.com/hy-hello/christmas-game/tree/main/specs`
 
 ## 📝 변경 시 확인
 

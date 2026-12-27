@@ -4,8 +4,8 @@ VS Code + Claude Code 및 피클(pikki)이 함께 이 레포를 유지보수할 
 
 ## 프로젝트 개요
 
-- 레포: `https://github.com/hy-hello/christmas-card-2026` (Public) — 레포 이름 `christmas-game` 변경 예정
-- 배포: GitHub Pages (`main` branch, `/` root) → `https://hy-hello.github.io/christmas-card-2026/`
+- 레포: `https://github.com/hy-hello/christmas-game` (Public)
+- 배포: GitHub Pages (`main` branch, `/` root) → `https://hy-hello.github.io/christmas-game/` (게임: `https://hy-hello.github.io/christmas-game/game/`)
 - 진행 방식: **스펙 드리븐** — `specs/01~05` 설계 문서를 먼저 합의·갱신한 뒤 구현
 - 기술 스택: 순수 HTML / CSS / Vanilla JS (빌드 도구·외부 CDN 없음)
 

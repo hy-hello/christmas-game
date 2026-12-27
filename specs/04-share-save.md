@@ -1,6 +1,6 @@
 # 04 · 저장 · 공유 (Share & Save)
 
-> 스펙 드리븐 4단계 문서 · 상태: **스펙 초안 완성 · 사용자 승인 대기**
+> 스펙 드리븐 4단계 문서 · 상태: **승인 완료** (2026-12-28, 김혜연 님)
 > 원칙: **서버 없음** — 모든 기록은 브라우저(`localStorage`)에만 저장하고, 공유는 URL 파라미터와 PNG 파일로 처리한다.
 
 ## 1. 로컬 저장 (`localStorage`)
@@ -40,7 +40,7 @@
 {BASE_URL}?n={닉네임}&s={점수}&g={등급}&c={최대콤보}
 ```
 
-- **실제 예시:** `https://hy-hello.github.io/christmas-card-2026/game/?n=%ED%98%9C%EC%97%B0&s=350&g=A&c=12`
+- **실제 예시:** `https://hy-hello.github.io/christmas-game/game/?n=%ED%98%9C%EC%97%B0&s=350&g=A&c=12`
 - **`BASE_URL`:** 게임 페이지 주소(`game/index.html`이 배포되는 경로)를 기준으로 `location.origin + location.pathname`을 사용해 만들고, 기존 쿼리·해시는 붙이지 않는다. (레포 이름이 `christmas-game`으로 바뀌면 주소도 자동으로 따라간다.)
 - **길이 제한:** 완성된 URL은 **2,000자 이하**. 닉네임 8글자 제한과 `encodeURIComponent` 인코딩으로 항상 보장한다.
 - **파라미터 규격·검증:** 모든 값은 "없거나 잘못되면 그 값만 무시"한다. 오류 화면·경고창은 띄우지 않는다.

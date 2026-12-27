@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0b0e2b" />
+  <meta name="description" content="christmas-game — 하늘섬 선물 받기 아케이드. 30초 동안 쏟아지는 선물과 별을 받고 고드름과 석탄을 피하는 픽셀 아트 캐주얼 게임." />
+  <title>🎄 christmas-game — 하늘섬 선물 받기 아케이드</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" data-screen="title">
+
+    <!-- 배경 밤하늘 파티클 -->
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <!-- 타이틀 · 결과 화면 고정 소리 토글 (우상단) -->
+    <div id="top-controls" class="top-controls">
+      <button id="sound-toggle-fixed" class="top-btn js-sound-toggle" type="button" aria-label="소리 켜기" aria-pressed="false">
+        <span class="sound-ico" aria-hidden="true">🔇</span>
+        <span class="sound-label js-sound-label">소리 켜기</span>
+      </button>
+    </div>
+
+    <!-- ============================== ① 타이틀 ============================== -->
+    <section id="screen-title" class="screen title-screen" aria-label="타이틀">
+      <div id="challenge-banner" class="challenge-banner" hidden>
+        <p id="challenge-text" class="challenge-text"></p>
+        <p id="challenge-meta" class="challenge-meta" hidden></p>
+      </div>
+
+      <div class="title-hero">
+        <div id="island-tilt" class="island-tilt">
+          <div class="island-float">
+            <div class="island-halo" aria-hidden="true"></div>
+            <img class="island-img" src="assets/winter-island-blend.png"
+                 alt="눈 덮인 오두막과 크리스마스 트리, 선물, 눈사람이 있는 겨울 하늘섬"
+                 draggable="false" />
+            <div class="island-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <header class="title-head">
+        <h1 class="logo">christmas-game</h1>
+        <p class="subtitle">하늘섬 선물 받기 아케이드</p>
+        <p class="howto">좌우로 움직여 선물·별을 받고, 고드름·석탄은 피하세요! (30초)</p>
+      </header>
+
+      <div class="title-panel">
+        <p id="best-label" class="best-label" aria-live="polite">첫 선물을 받아 보세요!</p>
+        <label class="nick-field">
+          <span class="sr-only">닉네임 (선택 · 비우면 익명)</span>
+          <input id="title-nickname" class="nick-input" type="text" maxlength="8"
+                 placeholder="닉네임 (선택 · 비우면 익명)"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
+        </label>
+        <button id="start-btn" class="btn btn--primary btn--start" type="button">🎁 시작하기</button>
+        <p class="key-hint">Space / Enter 로도 시작 · 모바일은 좌우 터치·드래그</p>
+      </div>
+
+      <div class="title-foot">
+        <button id="clear-records-btn" class="text-btn" type="button">기록 지우기</button>
+        <a class="card-link" href="../reference/christmas-card-2026/">🎄 크리스마스 인사 카드 보기</a>
+      </div>
+    </section>
+
+    <!-- ============================== ② 플레이 ============================== -->
+    <section id="screen-play" class="screen play-screen" aria-label="플레이" hidden>
+      <div class="field-wrap">
+        <div id="field" class="field">
+          <canvas id="field-canvas" width="720" height="1280" role="img"
+                  aria-label="게임 필드 — 점수 0점, 남은 시간 30.0초, 하트 3개"></canvas>
+
+          <div class="hud" id="hud">
+            <div class="hud-left">
+              <div id="hud-score" class="hud-score">000점</div>
+              <div id="hud-combo" class="hud-combo" hidden>0 COMBO</div>
+              <div id="hud-goal" class="hud-goal" hidden>
+                <span id="hud-goal-label" class="hud-goal-label">목표 0점</span>
+                <span class="goal-bar" aria-hidden="true">
+                  <span id="hud-goal-fill" class="goal-fill"></span>
+                  <span class="goal-tick"></span>
+                </span>
+              </div>
+            </div>
+            <div class="hud-center">
+              <div id="hud-time" class="hud-time">30.0초</div>
+              <div id="time-bar" class="time-bar" role="progressbar" aria-label="남은 시간"
+                   aria-valuemin="0" aria-valuemax="30" aria-valuenow="30">
+                <div id="time-fill" class="time-fill"></div>
+              </div>
+            </div>
+            <div class="hud-right">
+              <div id="hud-hearts" class="hud-hearts" role="img" aria-label="하트 3개 남음">
+                <span class="heart is-full">♥</span><span class="heart is-full">♥</span><span class="heart is-full">♥</span>
+              </div>
+              <button id="pause-btn" class="hud-btn" type="button" aria-label="일시정지">⏸</button>
+              <button id="sound-toggle-hud" class="hud-btn js-sound-toggle" type="button" aria-label="소리 켜기" aria-pressed="false">
+                <span class="sound-ico" aria-hidden="true">🔇</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="fever-badge" class="fever-badge" hidden aria-hidden="true">FEVER ×2</div>
+          <div id="goal-flash" class="goal-flash" aria-hidden="true"></div>
+          <div id="vignette" class="vignette" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="rotate-hint" aria-hidden="true">📱 세로로 돌려서 플레이하면 더 커요</p>
+    </section>
+
+    <!-- ============================== ③ 일시정지 ============================== -->
+    <div id="pause-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="overlay-card">
+        <button id="sound-toggle-pause" class="hud-btn overlay-sound js-sound-toggle" type="button" aria-label="소리 켜기" aria-pressed="false">
+          <span class="sound-ico" aria-hidden="true">🔇</span>
+        </button>
+        <h2 id="pause-title" class="overlay-title">일시정지</h2>
+        <p class="overlay-sub">잠시 쉬어 가요. 남은 시간도 멈춰 있어요.</p>
+        <button id="resume-btn" class="btn btn--primary" type="button">▶ 계속하기</button>
+        <button id="restart-btn" class="btn btn--secondary" type="button">↻ 다시 시작</button>
+        <button id="quit-btn" class="btn btn--ghost" type="button">그만하기 (타이틀로)</button>
+        <p class="overlay-note">그만하기는 기록을 저장하지 않아요</p>
+      </div>
+    </div>
+
+    <!-- ============================== ④ 결과 카드 ============================== -->
+    <section id="screen-result" class="screen result-screen" aria-label="결과" hidden>
+      <div class="result-card">
+        <div id="result-sparkles" class="result-sparkles" aria-hidden="true"></div>
+        <h2 id="result-headline" class="result-headline">게임 종료!</h2>
+        <div id="new-best-badge" class="new-best" hidden>★ NEW BEST ★</div>
+        <p class="result-score-line"><span id="result-score" class="result-score">0</span><span class="result-score-unit">점</span></p>
+        <p id="result-grade" class="result-grade">C · 겨울 산책자</p>
+        <div class="result-meta">
+          <span id="result-combo" class="result-meta-item">최대 콤보 0</span>
+          <span id="result-best" class="result-meta-item">BEST 0점</span>
+        </div>
+        <p id="result-challenge" class="result-challenge" hidden></p>
+
+        <div class="result-actions">
+          <button id="again-btn" class="btn btn--primary result-actions__main" type="button">🔄 다시 하기</button>
+          <button id="copy-link-btn" class="btn btn--secondary" type="button">🔗 도전장 링크 복사</button>
+          <button id="save-png-btn" class="btn btn--secondary" type="button">🖼 결과 카드 PNG 저장</button>
+          <button id="to-title-btn" class="btn btn--ghost result-actions__main" type="button">타이틀로</button>
+        </div>
+        <p id="result-link-hint" class="result-link-hint" hidden></p>
+
+        <label class="nick-field nick-field--small">
+          <span class="sr-only">닉네임 (선택 · 비우면 익명)</span>
+          <input id="result-nickname" class="nick-input" type="text" maxlength="8"
+                 placeholder="닉네임 (선택 · 비우면 익명)"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </label>
+        <p class="privacy-note">닉네임은 공유 링크와 결과 카드에 표시돼요</p>
+        <p id="result-live" class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 기록 지우기 확인 -->
+    <div id="confirm-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="overlay-card">
+        <h2 id="confirm-title" class="overlay-title">기록을 지울까요?</h2>
+        <p class="overlay-sub">최고 기록, 닉네임, 소리 설정, 플레이 횟수가 모두 지워져요.</p>
+        <button id="confirm-clear-btn" class="btn btn--danger" type="button">지우기</button>
+        <button id="confirm-cancel-btn" class="btn btn--ghost" type="button">취소</button>
+      </div>
+    </div>
+
+    <!-- 클립보드 미지원 시 직접 복사 -->
+    <div id="copy-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="copy-title" hidden>
+      <div class="overlay-card">
+        <h2 id="copy-title" class="overlay-title">링크를 직접 복사해 주세요</h2>
+        <p class="overlay-sub">아래 링크를 길게 눌러 복사한 뒤 카톡에 붙여넣어 보내 보세요.</p>
+        <input id="copy-fallback-input" class="copy-input" type="text" readonly aria-label="도전장 링크" />
+        <button id="copy-close-btn" class="btn btn--secondary" type="button">닫기</button>
+      </div>
+    </div>
+
+    <!-- 토스트 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="src/storage.js" defer></script>
+  <script src="src/game.js" defer></script>
+  <script src="src/particles.js" defer></script>
+  <script src="src/audio.js" defer></script>
+  <script src="src/renderer.js" defer></script>
+  <script src="src/share.js" defer></script>
+  <script src="src/share-card.js" defer></script>
+  <script src="src/main.js" defer></script>
+</body>
+</html>
