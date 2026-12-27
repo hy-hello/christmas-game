@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="theme-color-meta" name="theme-color" content="#0b0e2b" />
-  <meta name="description" content="픽셀 아트로 만든 크리스마스 인사 카드 — 메리크리스마스! 혜연이에요" />
-  <title>🎄 메리크리스마스! — 혜연이에요</title>
+  <meta name="description" content="픽셀 아트로 만든 크리스마스 인사 카드 — 메리크리스마스!" />
+  <title>🎄 메리크리스마스!</title>
 
   <!-- 폰트는 피클 미니앱 내장 Galmuri11 을 이름으로 지정 (외부 CDN 없음) -->
   <link rel="stylesheet" href="styles.css" />
@@ -82,7 +82,7 @@
       <div id="main-text-layer" class="main-layer main-layer--text">
         <header class="greeting">
           <h1 id="greeting-title" class="greeting-title">메리크리스마스!</h1>
-          <p id="greeting-name" class="greeting-sub">혜연이에요</p>
+          <p id="greeting-name" class="greeting-sub" hidden></p>
           <ul id="custom-lines" class="custom-lines" aria-label="추가 문구" hidden></ul>
         </header>
       </div>
@@ -92,7 +92,7 @@
           <div class="island-float">
             <div class="island-halo" aria-hidden="true"></div>
             <img class="island-img" src="assets/winter-island-blend.png"
-                 alt="눈 덮인 오두막과 크리스마스 트리, 선물, 눈사람이 있는 겨울 하늘섬에서 손을 흔드는 혜연"
+                 alt="눈 덮인 오두막과 크리스마스 트리, 선물, 눈사람이 있는 겨울 하늘섬에서 손을 흔드는 모습"
                  draggable="false" />
             <div class="island-shadow" aria-hidden="true"></div>
           </div>
@@ -140,7 +140,7 @@
 
         <label class="field">
           <span class="field-label">보내는 사람</span>
-          <input id="cfg-name" class="field-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="혜연이에요" />
+          <input id="cfg-name" class="field-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="이름 (선택)" />
         </label>
       </section>
 

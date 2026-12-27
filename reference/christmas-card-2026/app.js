@@ -14,7 +14,7 @@
     openingTitle: { key: 'cfg:openingTitle', def: '크리스마스 인사가 도착했어요' },
     openBtn:      { key: 'cfg:openBtn',      def: '인사 열어보기' },
     greeting:     { key: 'cfg:greeting',     def: '메리크리스마스!' },
-    name:         { key: 'cfg:name',         def: '혜연이에요' },
+    name:         { key: 'cfg:name',         def: '' },
     theme:        { key: 'cfg:theme',        def: 'classic' },
     snowSpeed:    { key: 'cfg:snowSpeed',    def: 'normal' },
     volume:       { key: 'cfg:volume',       def: '100' },
@@ -125,11 +125,16 @@
     if (name === 'openingTitle') openingCopy.textContent = text;
     else if (name === 'openBtn') openBtnLabel.textContent = text;
     else if (name === 'greeting') greetingTitle.textContent = text;
-    else if (name === 'name') greetingName.textContent = text;
+    else if (name === 'name') {
+      greetingName.textContent = text;
+      greetingName.hidden = text.trim() === '';
+    }
   }
 
   function applyDocTitle() {
-    document.title = '🎄 ' + cleanText(state.greeting, CFG.greeting.def) + ' — ' + cleanText(state.name, CFG.name.def);
+    const greeting = cleanText(state.greeting, CFG.greeting.def);
+    const name = cleanText(state.name, CFG.name.def);
+    document.title = '🎄 ' + greeting + (name ? ' — ' + name : '');
   }
 
   function normalizeTheme(value) {
