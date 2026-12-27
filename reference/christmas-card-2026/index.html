@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="theme-color-meta" name="theme-color" content="#0b0e2b" />
+  <meta name="description" content="픽셀 아트로 만든 크리스마스 인사 카드 — 메리크리스마스! 혜연이에요" />
+  <title>🎄 메리크리스마스! — 혜연이에요</title>
+
+  <!-- 폰트는 피클 미니앱 내장 Galmuri11 을 이름으로 지정 (외부 CDN 없음) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-scene="opening" data-theme="classic">
+
+  <!-- 장면 배경 레이어 -->
+  <div class="bg-layer bg-opening" aria-hidden="true"></div>
+  <div class="bg-layer bg-transition" aria-hidden="true"></div>
+  <div class="bg-layer bg-main" aria-hidden="true"></div>
+
+  <!-- 별 · 눈 · 별똥별 캔버스 -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- 상단 컨트롤: 소리 토글(전환부터 표시) + 편집 버튼 -->
+  <div class="top-controls">
+    <button id="sound-toggle" class="top-btn sound-toggle" type="button" aria-pressed="false" aria-label="소리 켜기" hidden>
+      <svg class="ico ico-on" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="currentColor" d="M1.5 5.5h3L8.5 2v12l-4-3.5h-3z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.8 5.3a3.8 3.8 0 0 1 0 5.4M12.9 3.6a6.3 6.3 0 0 1 0 8.8"/>
+      </svg>
+      <svg class="ico ico-off" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="currentColor" d="M1.5 5.5h3L8.5 2v12l-4-3.5h-3z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M10.6 5.6l4 4.8M14.6 5.6l-4 4.8"/>
+      </svg>
+      <span id="sound-label">소리 켜기</span>
+    </button>
+
+    <button id="edit-toggle" class="top-btn edit-toggle" type="button" aria-haspopup="dialog" aria-controls="edit-panel" aria-expanded="false">
+      <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="currentColor" d="M10.9 1.6l3.5 3.5-1.4 1.4-3.5-3.5z"/>
+        <path fill="currentColor" d="M8.6 3.9l3.5 3.5-7.1 7.1-4.2.7.7-4.2z"/>
+      </svg>
+      <span>편집</span>
+    </button>
+  </div>
+
+  <main id="stage">
+
+    <!-- ============ 1. 오프닝 화면 ============ -->
+    <section id="opening" class="screen opening-screen" aria-label="오프닝">
+      <p id="opening-title" class="opening-copy">크리스마스 인사가 도착했어요</p>
+
+      <div class="card-stage">
+        <div id="opening-card-wrap" class="card-wrap">
+          <div class="card-shadow" aria-hidden="true"></div>
+          <div id="opening-card" class="card" role="img" aria-label="픽셀 아트 크리스마스 창문 카드">
+            <div class="card-back" aria-hidden="true"></div>
+            <div class="card-light" aria-hidden="true"></div>
+            <div class="card-door" aria-hidden="true">
+              <div class="card-half card-half--left"></div>
+              <div class="card-half card-half--right"></div>
+            </div>
+            <div class="card-rim" aria-hidden="true"></div>
+            <div class="card-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-btn" class="ribbon-btn" type="button">
+        <span id="open-btn-label" class="ribbon-btn__face">인사 열어보기</span>
+      </button>
+    </section>
+
+    <!-- ============ 2. 전환 화면 ============ -->
+    <section id="transition" class="screen transition-screen" aria-label="전환 연출">
+      <div class="t-beam" aria-hidden="true"></div>
+      <div class="t-sun" aria-hidden="true"></div>
+      <div id="sparkles" class="sparkles" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 3. 메인 인사 화면 ============ -->
+    <section id="main" class="screen main-screen" aria-label="크리스마스 인사">
+      <div id="main-text-layer" class="main-layer main-layer--text">
+        <header class="greeting">
+          <h1 id="greeting-title" class="greeting-title">메리크리스마스!</h1>
+          <p id="greeting-name" class="greeting-sub">혜연이에요</p>
+          <ul id="custom-lines" class="custom-lines" aria-label="추가 문구" hidden></ul>
+        </header>
+      </div>
+
+      <div class="island-wrap">
+        <div id="island-tilt" class="island-tilt">
+          <div class="island-float">
+            <div class="island-halo" aria-hidden="true"></div>
+            <img class="island-img" src="assets/winter-island-blend.png"
+                 alt="눈 덮인 오두막과 크리스마스 트리, 선물, 눈사람이 있는 겨울 하늘섬에서 손을 흔드는 혜연"
+                 draggable="false" />
+            <div class="island-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="main-btn-layer" class="main-layer main-layer--btn">
+        <button id="replay-btn" class="replay-btn" type="button">처음부터 다시 보기</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 편집 패널 (아래에서 올라오는 시트) ============ -->
+  <div id="edit-backdrop" class="sheet-backdrop" hidden></div>
+  <aside id="edit-panel" class="sheet" role="dialog" aria-modal="true" aria-labelledby="edit-title" hidden>
+    <header class="sheet-head">
+      <h2 id="edit-title" class="sheet-title">카드 편집</h2>
+      <span id="save-status" class="save-status" aria-live="polite"></span>
+      <button id="edit-close" class="sheet-close" type="button" aria-label="편집 닫기">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="sheet-body">
+      <section class="edit-group" aria-labelledby="grp-text">
+        <h3 id="grp-text" class="edit-group-title">문구</h3>
+
+        <label class="field">
+          <span class="field-label">오프닝 제목</span>
+          <input id="cfg-openingTitle" class="field-input" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="크리스마스 인사가 도착했어요" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">버튼 문구</span>
+          <input id="cfg-openBtn" class="field-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="인사 열어보기" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">메인 인사 문구</span>
+          <input id="cfg-greeting" class="field-input" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="메리크리스마스!" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">보내는 사람</span>
+          <input id="cfg-name" class="field-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="혜연이에요" />
+        </label>
+      </section>
+
+      <section class="edit-group" aria-labelledby="grp-custom">
+        <h3 id="grp-custom" class="edit-group-title">추가 문구 · 커스텀 항목</h3>
+        <p id="custom-empty" class="custom-empty">아직 추가한 항목이 없어요. 「+ 새 항목 추가」로 P.S.나 날짜, 초대장 같은 문구를 더해 보세요.</p>
+        <ul id="custom-list" class="custom-list"></ul>
+        <button id="custom-add-toggle" class="custom-add-btn" type="button" aria-expanded="false" aria-controls="custom-form">+ 새 항목 추가</button>
+        <form id="custom-form" class="custom-form" novalidate hidden>
+          <div class="custom-presets" role="group" aria-label="라벨 빠른 선택">
+            <button type="button" class="preset-chip" data-label="P.S." aria-pressed="false">P.S.</button>
+            <button type="button" class="preset-chip" data-label="날짜" aria-pressed="false">날짜</button>
+            <button type="button" class="preset-chip" data-label="초대장" aria-pressed="false">초대장</button>
+            <button type="button" class="preset-chip" data-label="장소" aria-pressed="false">장소</button>
+          </div>
+          <label class="field">
+            <span class="field-label">라벨 (선택)</span>
+            <input id="custom-label" class="field-input" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="P.S." />
+          </label>
+          <label class="field">
+            <span class="field-label">내용</span>
+            <input id="custom-text" class="field-input" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="덧붙이고 싶은 말을 적어 주세요" />
+          </label>
+          <div class="custom-form-actions">
+            <button id="custom-submit" class="custom-save-btn" type="submit">추가하기</button>
+            <button id="custom-cancel" class="custom-cancel-btn" type="button">취소</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="edit-group" aria-labelledby="grp-theme">
+        <h3 id="grp-theme" class="edit-group-title">배경 색감</h3>
+        <div class="choice-row" role="radiogroup" aria-labelledby="grp-theme">
+          <label class="choice">
+            <input type="radio" name="cfg-theme" value="classic" />
+            <span class="choice-face" data-swatch="classic">클래식 밤하늘</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="cfg-theme" value="pink" />
+            <span class="choice-face" data-swatch="pink">핑크 노을</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="cfg-theme" value="forest" />
+            <span class="choice-face" data-swatch="forest">포근한 겨울숲</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="edit-group" aria-labelledby="grp-snow">
+        <h3 id="grp-snow" class="edit-group-title">눈 내리는 속도</h3>
+        <div class="choice-row" role="radiogroup" aria-labelledby="grp-snow">
+          <label class="choice">
+            <input type="radio" name="cfg-snowSpeed" value="slow" />
+            <span class="choice-face">느리게</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="cfg-snowSpeed" value="normal" />
+            <span class="choice-face">보통</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="cfg-snowSpeed" value="fast" />
+            <span class="choice-face">빠르게</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="edit-group" aria-labelledby="grp-volume">
+        <h3 id="grp-volume" class="edit-group-title">오르골 볼륨</h3>
+        <label class="field field-volume">
+          <span class="field-label">볼륨 <output id="volume-out" class="field-value" for="cfg-volume">100%</output></span>
+          <input id="cfg-volume" class="range" type="range" min="0" max="100" step="5" value="100" />
+        </label>
+      </section>
+
+      <section class="edit-group" aria-labelledby="grp-files">
+        <h3 id="grp-files" class="edit-group-title">파일 구조 보기</h3>
+        <ul class="file-list">
+          <li class="file-row">
+            <code class="file-name">index.html</code>
+            <span class="file-role">화면 뼈대와 편집 패널</span>
+          </li>
+          <li class="file-row">
+            <code class="file-name">styles.css</code>
+            <span class="file-role">밤하늘 배경 · 3D 입체 효과 · 테마 색감</span>
+          </li>
+          <li class="file-row">
+            <code class="file-name">particles.js</code>
+            <span class="file-role">별 · 눈송이 · 별똥별 · 패럴랙스</span>
+          </li>
+          <li class="file-row">
+            <code class="file-name">audio.js</code>
+            <span class="file-role">오르골 멜로디 · 볼륨 · 소리 토글</span>
+          </li>
+          <li class="file-row">
+            <code class="file-name">app.js</code>
+            <span class="file-role">장면 전환 · 3D 기울기 · 편집 설정</span>
+          </li>
+        </ul>
+        <div class="ask-links">
+          <a class="ask-link" href="prompt:크리스마스 카드의 코드나 디자인을 수정하고 싶어.">피클에게 코드 수정 부탁하기</a>
+          <a class="ask-link" href="prompt:크리스마스 카드 편집 패널에 새로운 편집 항목을 추가하고 싶어.">+ 새 편집 기능 부탁하기</a>
+        </div>
+      </section>
+
+      <section class="edit-group edit-group--reset" aria-label="되돌리기">
+        <button id="reset-btn" class="reset-btn" type="button">기본값으로 되돌리기</button>
+        <p class="reset-hint">누르면 바로 기본 문구 · 색감 · 볼륨으로 돌아가고, 추가한 항목도 지워져요.</p>
+      </section>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="particles.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
