@@ -155,48 +155,6 @@
     }
     .lead strong { color: var(--gold); }
 
-    /* 진행 단계 */
-    .steps {
-      list-style: none;
-      margin: 0 0 18px;
-      padding: 12px 12px;
-      display: grid;
-      gap: 6px;
-      text-align: left;
-      background: rgba(6, 8, 24, .55);
-      border: 2px solid rgba(255, 215, 106, .22);
-      border-radius: 3px;
-    }
-    .steps li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      line-height: 1.4;
-      color: rgba(255, 247, 230, .68);
-    }
-    .steps .num {
-      flex: 0 0 auto;
-      width: 24px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      border: 2px solid currentColor;
-      border-radius: 3px;
-    }
-    .steps .state {
-      margin-left: auto;
-      font-size: 11px;
-      white-space: nowrap;
-      color: rgba(255, 247, 230, .5);
-    }
-    .steps li.done { color: #9ce6a8; }
-    .steps li.done .state { color: #9ce6a8; }
-    .steps li.current { color: var(--gold); font-weight: 700; }
-    .steps li.current .state { color: var(--gold); }
-
     /* 버튼 */
     .actions {
       display: grid;
@@ -277,7 +235,6 @@
 
     @media (max-width: 380px) {
       .card { padding: 22px 14px 18px; }
-      .steps li { font-size: 12px; }
       .tree { width: 76px; height: 76px; }
     }
 
@@ -314,31 +271,21 @@
       <rect x="1" y="15" width="14" height="1" fill="#dce6ff"/>
     </svg>
 
-    <p class="eyebrow">🎄 Spec-Driven Christmas Game</p>
+    <p class="eyebrow">🎄 Christmas Pixel Arcade</p>
     <h1>christmas-game<span class="badge">플레이 가능</span></h1>
     <p class="lead">
       겨울 하늘섬 위 밤하늘에서 <strong>30초 동안</strong> 쏟아지는 선물과 별을 받고,<br />
       고드름과 석탄을 피하는 픽셀 아트 아케이드!
     </p>
 
-    <ol class="steps" aria-label="스펙 드리븐 진행 단계">
-      <li class="done"><span class="num">0</span>레포 구조 정리<span class="state">완료</span></li>
-      <li class="done"><span class="num">1</span>콘셉트 · 스펙 확정 (01~04)<span class="state">완료</span></li>
-      <li class="done"><span class="num">2</span>프로토타입 코어 루프<span class="state">완료</span></li>
-      <li class="done"><span class="num">3</span>화면 · 그래픽 · 오르골 사운드<span class="state">완료</span></li>
-      <li class="done"><span class="num">4</span>저장 · 도전장 공유 · PNG 결과 카드<span class="state">완료</span></li>
-      <li class="current"><span class="num">5</span>QA 체크 · GitHub Pages 배포<span class="state">배포됨</span></li>
-    </ol>
-
     <div class="actions">
       <a class="btn btn--play" href="./game/">🎮 게임 바로 플레이하기</a>
       <p class="play-note">한 판 30초 · 좌우 터치/드래그로 선물을 받아 보세요!</p>
-      <a class="btn btn--secondary" href="./reference/christmas-card-2026/">🎁 참고용 크리스마스 카드 보기</a>
-      <a class="btn btn--secondary" href="https://github.com/hy-hello/christmas-game/tree/main/specs" rel="noopener">📐 specs/ 스펙 문서 보기</a>
+      <a class="btn btn--secondary" href="./reference/christmas-card-2026/">🎁 크리스마스 카드 보기</a>
     </div>
 
     <a class="repo-link" href="https://github.com/hy-hello/christmas-game" rel="noopener">GitHub 저장소 · hy-hello/christmas-game</a>
-    <p class="footnote">기존 크리스마스 카드는 <code>reference/christmas-card-2026/</code>에 그대로 보존되어 있어요.</p>
+    <p class="footnote">🎄 즐거운 크리스마스 보내세요!</p>
   </main>
 
   <script>
